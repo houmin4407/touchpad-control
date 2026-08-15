@@ -1,15 +1,26 @@
-# 触摸板控制 · 三指拖窗 (TouchpadControl)
+# TouchpadControl · 触摸板三指拖窗
 
-一个 Windows 托盘常驻程序：**三指按住触摸板拖动**——光标在窗口**标题栏**时移动窗口（类似 macOS 三指拖拽），在窗口**内部**时模拟按住鼠标左键拖动（可选择文本、框选项目）；松手时支持 Aero Snap 风格的边缘吸附。
+<!-- ⚠️ 推送到 GitHub 后，请把下面徽章链接中的“你的用户名”替换为你的 GitHub 用户名（例如 houmin/touchpad-control），徽章即自动生效 -->
+[![license](https://img.shields.io/github/license/你的用户名/touchpad-control.svg?style=flat-square)](LICENSE)
+[![stars](https://img.shields.io/github/stars/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/stargazers)
+[![forks](https://img.shields.io/github/forks/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/network/members)
+[![release](https://img.shields.io/github/v/release/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/releases)
+[![issues](https://img.shields.io/github/issues/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/issues)
+[![language](https://img.shields.io/badge/language-C%23-239120.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control)
+[![platform](https://img.shields.io/badge/platform-Windows-0078D6.svg?style=flat-square)]()
 
-## 功能
+> 一个 Windows 托盘常驻程序：**三指按住触摸板拖动**——光标在窗口**标题栏**时移动窗口（类似 macOS 三指拖拽），在窗口**内部**时模拟按住鼠标左键拖动（可选择文本、框选项目）；松手时支持 Aero Snap 风格的边缘吸附。
 
-- 🖐️ **三指拖窗**：光标在窗口标题栏时，三指拖动移动窗口（自动识别标题栏，含应用自定义拖拽区）
+---
+
+## 功能特性
+
+- 🖐️ **三指拖窗**：光标在窗口标题栏时，三指拖动移动窗口（自动识别标题栏，含应用自定义拖拽区，如浏览器标签栏）
 - 📌 **标题栏拉回**：拖动到屏幕边缘时，标题栏超出屏幕会自动拉回屏内，保证可继续拖动窗口
 - 📝 **三指框选**：光标在窗口内部时，三指拖动等价于按住鼠标左键拖动 —— 文本选择、文件框选、拖拽元素等全部生效
 - 🎯 **光标跟随**：拖动时鼠标光标与窗口同步移动（类似拖动标题栏的自然手感，可关闭）
 - ⚡ **拖动速度可调**：托盘菜单一键切换 4×–14× 拖动速度
-- 🧲 **边缘吸附**：拖到屏幕边缘松手自动吸附 —— 上缘最大化、左右半屏、四角四分之一屏
+- 🧲 **边缘吸附**：以光标位置判定，拖到屏幕边缘松手自动吸附 —— 上缘最大化、左右半屏、四角四分之一屏
 - 🪟 **最大化窗口**：直接拖动会自动还原后再跟随（与拖动标题栏行为一致）
 - 📦 **托盘常驻**：通知区图标，支持启用/禁用、开机自启、诊断信息
 - 🔍 **诊断模式**：检测触摸板设备、输出 HID 报告结构，便于排查
@@ -80,19 +91,6 @@ $env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe build .\TouchpadControl\TouchpadCo
 > 若拖动速度与手指位移感觉不一致（个别触摸板 OEM 报告不规范），调高/调低
 > `Sensitivity`（或使用托盘菜单“拖动速度”预设）即可。
 
-## 故障排查
-
-- **托盘提示“未检测到 PTP 触摸板”**：运行 `--info` 查看设备列表。若没有
-  `usagePage=0x000D usage=0x0005` 的设备，说明不是精密触控板，需更新驱动或更换设备。
-- **三指手势与系统手势冲突**：Windows 默认把三指手势映射为“切换应用/搜索”等操作。
-  建议在 *设置 → 蓝牙和其他设备 → 触摸板 → 三指手势* 中把各方向设为 **“无”**，
-  避免拖动窗口时误触系统手势。
-- **边缘吸附不触发**：确认托盘菜单“边缘吸附”已勾选；松手时窗口边缘需贴近屏幕边缘
-  （20px 内）。可用 `--debug` 启动后查看日志中的“结束拖拽/边缘吸附”记录定位问题。
-- **无法拖动管理员窗口**：普通权限进程无法移动提权窗口，请以管理员身份运行本程序。
-- **想观察实时手势数据**：`--debug` 启动，触摸触摸板，查看 `debug.log`
-  （出现“首次收到触摸报告”即表示 HID 解析链路正常）。
-
 ## 工作原理
 
 1. **HID 原始输入**：程序以 `RIDEV_INPUTSINK` 注册 Precision Touchpad
@@ -114,7 +112,7 @@ $env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe build .\TouchpadControl\TouchpadCo
 7. **边缘吸附**：松手时以**光标位置**与工作区边缘的距离（≤20px）判定，
    执行最大化 / 半屏 / 四分之一屏吸附（吸附目标为光标所在显示器的工作区）。
 
-代码结构：
+### 项目结构
 
 ```
 TouchpadControl/
@@ -123,14 +121,42 @@ TouchpadControl/
 ├── HidTouchpadSource.cs    # PTP HID 报告 → 触点列表
 ├── GestureEngine.cs        # 三指手势状态机（标题栏移窗 / 客户区左键拖拽分流）
 ├── LeftDragSimulator.cs    # 客户区三指拖动 = 模拟按住左键拖动
-├── WindowDragger.cs        # 窗口查找 / 标题栏判定 / 移动 / 边缘吸附
+├── WindowDragger.cs        # 窗口查找 / 标题栏判定 / 移动 / 边缘吸附 / 标题栏拉回
 ├── TrayContext.cs          # 托盘 UI 与生命周期
 ├── TouchpadDiagnostics.cs  # 设备诊断
 ├── Selftest.cs             # --selftest 自检
 └── ...
 ```
 
-## 技术参考
+## 故障排查
+
+- **托盘提示“未检测到 PTP 触摸板”**：运行 `--info` 查看设备列表。若没有
+  `usagePage=0x000D usage=0x0005` 的设备，说明不是精密触控板，需更新驱动或更换设备。
+- **三指手势与系统手势冲突**：Windows 默认把三指手势映射为“切换应用/搜索”等操作。
+  建议在 *设置 → 蓝牙和其他设备 → 触摸板 → 三指手势* 中把各方向设为 **“无”**，
+  避免拖动窗口时误触系统手势。
+- **边缘吸附不触发**：确认托盘菜单“边缘吸附”已勾选；松手时光标需贴近屏幕边缘
+  （20px 内）。可用 `--debug` 启动后查看日志中的“结束拖拽/边缘吸附”记录定位问题。
+- **无法拖动管理员窗口**：普通权限进程无法移动提权窗口，请以管理员身份运行本程序。
+- **想观察实时手势数据**：`--debug` 启动，触摸触摸板，查看 `debug.log`
+  （出现“首次收到触摸报告”即表示 HID 解析链路正常）。
+
+## 贡献指南
+
+欢迎贡献！参与方式：
+
+1. **报告问题**：在 [Issues](https://github.com/你的用户名/touchpad-control/issues) 提交，请附上
+   `TouchpadControl.exe --info` 与 `--debug` 日志，便于定位。
+2. **提交代码**：Fork 本仓库 → 创建特性分支 → 提交变更 → 发起 Pull Request。
+3. **代码规范**：C# / .NET 8，WinForms；提交前请运行 `--selftest` 自检保证核心链路通过。
+
+## 开源协议
+
+本项目采用 [MIT 协议](LICENSE)。你可以自由使用、修改、分发，包括商用，只需保留版权声明。
+
+---
+
+## 致谢与参考
 
 - [Windows Precision Touchpad 规范（PTP HID 用法定义）](https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/windows-precision-touchpad-required-hid-top-level-collections)
 - [HidP_GetUsageValue (hidpi.h)](https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/hidpi/nf-hidpi-hidp_getusagevalue)
