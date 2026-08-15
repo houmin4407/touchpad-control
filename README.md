@@ -1,6 +1,6 @@
-﻿# TouchpadControl · 触摸板三指拖窗
+# TouchpadControl · 触摸板三指拖窗
 
-<!-- ⚠️ 推送到 GitHub 后，请把下面徽章链接中的“houmin4407”替换为你的 GitHub 用户名（例如 houmin/touchpad-control），徽章即自动生效 -->
+<!-- GitHub 徽章：依赖仓库 houmin4407/touchpad-control，推送后自动生效 -->
 [![license](https://img.shields.io/github/license/houmin4407/touchpad-control.svg?style=flat-square)](LICENSE)
 [![stars](https://img.shields.io/github/stars/houmin4407/touchpad-control.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control/stargazers)
 [![forks](https://img.shields.io/github/forks/houmin4407/touchpad-control.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control/network/members)
