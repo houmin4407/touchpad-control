@@ -1,12 +1,12 @@
-# TouchpadControl · 触摸板三指拖窗
+﻿# TouchpadControl · 触摸板三指拖窗
 
-<!-- ⚠️ 推送到 GitHub 后，请把下面徽章链接中的“你的用户名”替换为你的 GitHub 用户名（例如 houmin/touchpad-control），徽章即自动生效 -->
-[![license](https://img.shields.io/github/license/你的用户名/touchpad-control.svg?style=flat-square)](LICENSE)
-[![stars](https://img.shields.io/github/stars/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/stargazers)
-[![forks](https://img.shields.io/github/forks/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/network/members)
-[![release](https://img.shields.io/github/v/release/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/releases)
-[![issues](https://img.shields.io/github/issues/你的用户名/touchpad-control.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control/issues)
-[![language](https://img.shields.io/badge/language-C%23-239120.svg?style=flat-square)](https://github.com/你的用户名/touchpad-control)
+<!-- ⚠️ 推送到 GitHub 后，请把下面徽章链接中的“houmin4407”替换为你的 GitHub 用户名（例如 houmin/touchpad-control），徽章即自动生效 -->
+[![license](https://img.shields.io/github/license/houmin4407/touchpad-control.svg?style=flat-square)](LICENSE)
+[![stars](https://img.shields.io/github/stars/houmin4407/touchpad-control.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control/stargazers)
+[![forks](https://img.shields.io/github/forks/houmin4407/touchpad-control.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control/network/members)
+[![release](https://img.shields.io/github/v/release/houmin4407/touchpad-control.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control/releases)
+[![issues](https://img.shields.io/github/issues/houmin4407/touchpad-control.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control/issues)
+[![language](https://img.shields.io/badge/language-C%23-239120.svg?style=flat-square)](https://github.com/houmin4407/touchpad-control)
 [![platform](https://img.shields.io/badge/platform-Windows-0078D6.svg?style=flat-square)]()
 
 > 一个 Windows 托盘常驻程序：**三指按住触摸板拖动**——光标在窗口**标题栏**时移动窗口（类似 macOS 三指拖拽），在窗口**内部**时模拟按住鼠标左键拖动（可选择文本、框选项目）；松手时支持 Aero Snap 风格的边缘吸附。
@@ -145,7 +145,7 @@ TouchpadControl/
 
 欢迎贡献！参与方式：
 
-1. **报告问题**：在 [Issues](https://github.com/你的用户名/touchpad-control/issues) 提交，请附上
+1. **报告问题**：在 [Issues](https://github.com/houmin4407/touchpad-control/issues) 提交，请附上
    `TouchpadControl.exe --info` 与 `--debug` 日志，便于定位。
 2. **提交代码**：Fork 本仓库 → 创建特性分支 → 提交变更 → 发起 Pull Request。
 3. **代码规范**：C# / .NET 8，WinForms；提交前请运行 `--selftest` 自检保证核心链路通过。
